@@ -1,0 +1,45 @@
+# ==============================
+# AccessPath AI - .gitignore
+# ==============================
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+dist/
+build/
+
+# AI/ML model files
+*.pt
+*.pth
+*.onnx
+checkpoints/
+runs/
+
+# Large datasets
+data/raw/
+data/processed/
+
+# Logs
+*.log
+logs/
+
+# VS Code / IDE
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
