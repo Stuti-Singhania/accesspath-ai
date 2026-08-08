@@ -14,6 +14,8 @@ __pycache__/
 venv/
 env/
 .pytest_cache/
+*.pyc
+*.pyo
 
 # Node / Next.js
 node_modules/
@@ -43,3 +45,9 @@ logs/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Database
+*.db
+
+# Temporary files
+temp_*
