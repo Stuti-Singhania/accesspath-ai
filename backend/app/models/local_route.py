@@ -7,6 +7,13 @@ class Coordinate(BaseModel):
     latitude: float
     longitude: float
 
+
+class AccessibilityPreferences(BaseModel):
+    avoid_stairs: bool = True
+    avoid_steep_slopes: bool = False
+    avoid_uneven_surfaces: bool = False
+
+
 def get_blocked_nodes(graph):
     blocked_nodes = set()
 
@@ -18,13 +25,17 @@ def get_blocked_nodes(graph):
         closest_node = None
         min_distance = float("inf")
 
-        # Loop through all graph nodes
+        # Find the graph node closest to the reported barrier
         for node in graph.nodes:
-            node_lat = graph.nodes[node]["y"]  # latitude
-            node_lon = graph.nodes[node]["x"]  # longitude
 
-            # simple distance formula
-            distance = (node_lat - report_lat) ** 2 + (node_lon - report_lon) ** 2
+            node_lat = graph.nodes[node]["y"]
+            node_lon = graph.nodes[node]["x"]
+
+            # Simple coordinate distance
+            distance = (
+                (node_lat - report_lat) ** 2
+                + (node_lon - report_lon) ** 2
+            )
 
             if distance < min_distance:
                 min_distance = distance
@@ -35,18 +46,22 @@ def get_blocked_nodes(graph):
             blocked_nodes.add(closest_node)
 
     print("Blocked nodes:", blocked_nodes)
-    
 
     return blocked_nodes
-
-
 
 
 class LocalRouteRequest(BaseModel):
     start: Coordinate
     destination: Coordinate
 
+    preferences: AccessibilityPreferences = (
+        AccessibilityPreferences()
+    )
+
 
 class LocalRouteResponse(BaseModel):
     coordinates: list[Coordinate]
     node_count: int
+    distance_meters: float
+    duration_seconds: float
+    accessibility_score: float

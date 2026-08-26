@@ -1,17 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.routers.routes import router as routes_router
-
-from backend.app.routers.reports import router as reports_router
-
-from backend.app.routers.upload import router as upload_router
-
-from backend.app.routers.ai import router as ai_router
-
-from backend.app.routers.local_route import api as local_route_router
-
-
 app = FastAPI(
     title="AccessPath AI API",
     description="Backend API for accessibility-aware navigation.",
@@ -28,6 +17,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+from backend.app.routers.routes import router as routes_router
+
+from backend.app.routers.reports import router as reports_router
+
+from backend.app.routers.upload import router as upload_router
+
+from backend.app.routers.ai import router as ai_router
+
+from backend.app.routers.local_route import api as local_route_router
 
 app.include_router(routes_router)
 
